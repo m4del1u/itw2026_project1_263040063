@@ -410,6 +410,8 @@ header {
     border: 1px solid var(--border);
     transition: var(--transition);
     overflow: hidden;
+    display: flex;              /* Tambahan biar tinggi kartu sama rata */
+    flex-direction: column;
 }
 
 .project-card:hover {
@@ -426,8 +428,10 @@ header {
 
 .project-content {
     padding: 25px;
+    display: flex;              /* Tambahan biar link bisa dorong ke bawah & sejajar */
+    flex-direction: column;
+    flex: 1;
 }
-
 .project-category {
     font-family: var(--mono-font);
     font-size: 11px;
@@ -449,7 +453,9 @@ header {
 }
 
 .project-link {
-    display: inline-block;
+    display: block;             /* Ubah dari inline-block jadi block */
+    width: fit-content;         /* Biar garis bawahnya tetap pas selebar teks */
+    margin: auto auto 0 auto;   /* Atas auto (sejajar bawah), kiri-kanan auto (ke tengah) */
     font-size: 12px;
     font-weight: 700;
     border-bottom: 1px solid var(--blush-dark);
@@ -889,4 +895,10 @@ footer span {
     #contact .contact-info {
         text-align: center;
     }
+}
+.about-content a.btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    text-align: center;
 }
